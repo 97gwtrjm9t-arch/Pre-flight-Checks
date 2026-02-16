@@ -1,0 +1,96 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TO/LNDG Performance (Offline)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b3d91">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Takeoff & Landing Performance (Offline)</h1>
+    <p class="subtitle">Uses your uploaded tables • Works offline on iPhone & iPad</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1) Select Airport or Enter Elevation</h2>
+      <div class="row">
+        <label for="airportSearch">Airport</label>
+        <input type="text" id="airportSearch" placeholder="Type name, ICAO, or IATA…" autocomplete="off">
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+      <div class="row">
+        <label for="elev">Elevation (ft)</label>
+        <input type="number" id="elev" inputmode="numeric" placeholder="e.g., 57">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2) Inputs</h2>
+      <div class="grid">
+        <div>
+          <label for="weight">Weight (lb)</label>
+          <input type="number" id="weight" inputmode="numeric" min="8000" max="13000" step="10" value="11000">
+        </div>
+        <div>
+          <label for="temp">OAT (°C)</label>
+          <input type="number" id="temp" inputmode="numeric" min="-50" max="60" step="1" value="20">
+        </div>
+      </div>
+      <p class="hint">Tip: If your exact weight or temperature isn't in the table, the app will interpolate between the nearest values.</p>
+      <button id="calcBtn">Calculate</button>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <h2>3) Results</h2>
+      <div id="bandInfo" class="band-info"></div>
+      <div class="results-grid">
+        <div class="group">
+          <h3>Takeoff</h3>
+          <ul>
+            <li><strong>FAN %RPM:</strong> <span id="fan"></span></li>
+            <li><strong>V1 (0 kt):</strong> <span id="v1z"></span> <strong>V1 (20 kt):</strong> <span id="v120"></span></li>
+            <li><strong>VR:</strong> <span id="vr"></span> <strong>V2:</strong> <span id="v2"></span></li>
+            <li><strong>Field Length (0 kt):</strong> <span id="tofl0"></span> ft</li>
+            <li><strong>Field Length (20 kt):</strong> <span id="tofl20"></span> ft</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Climb</h3>
+          <ul>
+            <li><strong>Single-Engine Speed (VENR):</strong> <span id="ses"></span> KIAS</li>
+            <li><strong>S.E. FAN %RPM:</strong> <span id="sefan"></span> &nbsp; <strong>M.E. FAN %RPM:</strong> <span id="mefan"></span></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Landing</h3>
+          <ul>
+            <li><strong>VREF:</strong> <span id="vref"></span></li>
+            <li><strong>Field Length (0 kt):</strong> <span id="lfl0"></span> ft</li>
+            <li><strong>Field Length (20 kt):</strong> <span id="lfl20"></span> ft</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Band used: <span id="bandUsed"></span>. Values computed by bilinear interpolation from your tables.</p>
+    </section>
+
+    <section class="card">
+      <h2>Notes & Disclaimers</h2>
+      <p>This tool is provided for quick reference only and is not a substitute for the official Aircraft Flight Manual, POH, AFM supplements, or company SOPs. Always cross‑check with your approved performance sources before flight.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Offline-enabled PWA • Add to Home Screen to install on iPhone/iPad.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
